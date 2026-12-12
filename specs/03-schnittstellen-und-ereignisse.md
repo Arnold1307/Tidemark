@@ -1,4 +1,4 @@
-# Pegel 03: Datenquellen, Berechnungsregeln und Ausgaben
+# Tidemark 03: Datenquellen, Berechnungsregeln und Ausgaben
 
 Status: Entwurf · 12.12.2026
 
@@ -8,9 +8,9 @@ Status: Entwurf · 12.12.2026
 |---|---|---|
 | company-mcp Ereignis-Feed | `GET /api/v1/events?after=<cursor>&limit=500` | alle Ereignisse (siehe unten) |
 | Git (Repos aus dem Katalog) | `git log --format=%H %ct` über Commit-Bereiche aus `release.deployed` | D-2 (erster Commit) |
-| Leitstand | `GET /api/v1/slo-report?month=` | SLO-Erreichung im Bericht |
-| Testfeld | Ereignis `test.completed`, `test.flaky_detected` | K-5, K-10 |
-| Radar | Ereignis `idea.accepted` (`expected_outcome`) | K-12 |
+| Sentinel | `GET /api/v1/slo-report?month=` | SLO-Erreichung im Bericht |
+| Crucible | Ereignis `test.completed`, `test.flaky_detected` | K-5, K-10 |
+| Lodestar | Ereignis `idea.accepted` (`expected_outcome`) | K-12 |
 
 Genutzte Ereignistypen: `idea.accepted`, `spec.approved`, `design.approved`, `task.created`, `task.done`, `review.completed`, `review.feedback`, `merge.approved`, `build.completed`, `test.completed`, `test.flaky_detected`, `security.gate_evaluated`, `vulnerability.detected`, `release.deployed`, `release.rolled_back`, `release.blocked`, `incident.opened`, `incident.resolved`, `incident.closed`, `llm.run`.
 
@@ -29,17 +29,17 @@ Genutzte Ereignistypen: `idea.accepted`, `spec.approved`, `design.approved`, `ta
 
 | Ausgabe | Form | Empfänger |
 |---|---|---|
-| Sichten `pegel.v_dora_*`, `pegel.v_k*` | PostgreSQL (lesend für Grafana) | Grafana (Leitstand) |
-| Dashboard „Wirkung“ | Grafana-JSON in diesem Repo, Provisionierung über Leitstand | alle |
+| Sichten `tidemark.v_dora_*`, `tidemark.v_k*` | PostgreSQL (lesend für Grafana) | Grafana (Sentinel) |
+| Dashboard „Wirkung“ | Grafana-JSON in diesem Repo, Provisionierung über Sentinel | alle |
 | Monatsbericht | `reports/<jahr>-<monat>.md` + PDF | Portfolioverantwortung, company-brain |
-| `GET /api/v1/metrics/{kennzahl}?scope=&from=&to=` | REST (lesend) | Radar (Soll/Ist), Übersichtsseite |
+| `GET /api/v1/metrics/{kennzahl}?scope=&from=&to=` | REST (lesend) | Lodestar (Soll/Ist), Übersichtsseite |
 
-Pegel erzeugt keine Ereignisse, die andere Projekte steuern. Optional `metrics.report_published` (nur Ablage), nicht in M1.
+Tidemark erzeugt keine Ereignisse, die andere Projekte steuern. Optional `metrics.report_published` (nur Ablage), nicht in M1.
 
 ## Änderungen bei Nachbarn
 
 - **company-mcp:** Ereignis-Feed (Voraussetzung, gemeinsam mit allen Phasenprojekten).
-- **Rampe:** `release.deployed` mit Commit-Bereich, `spec_refs[]`, Label `fix`/`incident_id` (in Rampe-Specs enthalten).
-- **Einsatz:** `caused_by_deployment` (in Einsatz-Specs enthalten).
+- **Slipway:** `release.deployed` mit Commit-Bereich, `spec_refs[]`, Label `fix`/`incident_id` (in Slipway-Specs enthalten).
+- **Phoenix:** `caused_by_deployment` (in Phoenix-Specs enthalten).
 - **ACTOR:** K-9-Kurzumfrage (WS-07 A-6).
-- **Pforte:** App-Rolle `events.read`; Team-Zuordnung von Identitäten (Gruppen) für A-3.
+- **Portcullis:** App-Rolle `events.read`; Team-Zuordnung von Identitäten (Gruppen) für A-3.

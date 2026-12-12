@@ -1,4 +1,4 @@
-# Pegel 04: Architektur und Umsetzungsplan
+# Tidemark 04: Architektur und Umsetzungsplan
 
 Status: Entwurf · 12.12.2026
 
@@ -15,8 +15,8 @@ Status: Entwurf · 12.12.2026
 ## Aufbau
 
 ```
-pegel/
-  src/pegel/
+tidemark/
+  src/tidemark/
     cli.py           # sync | rebuild | baseline | report
     feed.py          # company-mcp-Feed mit Cursor
     git_times.py     # Commit-Zeiten
@@ -49,21 +49,21 @@ baseline(metric, scope, value, period_from, period_to)
 | M | Inhalt | Fertig, wenn |
 |---|---|---|
 | M0 | Specs frei, Mitbestimmungsfrage geklärt (A-11), Repo, Pipeline | Freigabe der Portfolio-Sicht dokumentiert |
-| M1 | Feed-Abruf, `rebuild`, D-1…D-5, Simulationsfilter, Portfolio-Dashboard | AK-1, AK-3, AK-5 grün (setzt echte `release.*` aus Rampe M1/M2 voraus) |
+| M1 | Feed-Abruf, `rebuild`, D-1…D-5, Simulationsfilter, Portfolio-Dashboard | AK-1, AK-3, AK-5 grün (setzt echte `release.*` aus Slipway M1/M2 voraus) |
 | M2 | K-1…K-8, Ausgangswerte, Unsicherheit, Monatsbericht | AK-4, AK-6 grün |
 | M3 | Teamsicht mit Mindestgröße (nach Freigabe), K-9…K-12, DevLake-Vergleich | AK-2 grün; erster Monatsbericht mit Teamsicht |
 
 ## Abhängigkeiten
 
-- company-mcp-Feed; Rampe (echte `release.*` mit Commit-Bereich); Einsatz (`caused_by_deployment`).
-- Testfeld, Schild, Radar für K-5, K-10…K-12.
-- Pforte: Gruppenzuordnung für Teamgröße.
+- company-mcp-Feed; Slipway (echte `release.*` mit Commit-Bereich); Phoenix (`caused_by_deployment`).
+- Crucible, Aegis, Lodestar für K-5, K-10…K-12.
+- Portcullis: Gruppenzuordnung für Teamgröße.
 
 ## Risiken
 
 | Risiko | Gegenmaßnahme |
 |---|---|
 | Kennzahlen werden zur Personenbewertung missbraucht | Teamebene, Mindestgröße, keine Personenfelder, Mitbestimmung vor Teamsicht |
-| Goodhart: Teams optimieren Zahlen statt Ergebnisse | Kennzahlen immer paarweise (Durchsatz neben Stabilität, KI-Kosten neben Annahmequote); keine Zielvorgaben in Pegel |
+| Goodhart: Teams optimieren Zahlen statt Ergebnisse | Kennzahlen immer paarweise (Durchsatz neben Stabilität, KI-Kosten neben Annahmequote); keine Zielvorgaben in Tidemark |
 | Kleine Fallzahlen im Pilot | Konfidenzintervalle, Aussagen erst ab 30 Fällen |
 | Simulationen verfälschen Zahlen | strikte Trennung (A-4), Prüfung in AK-3 |

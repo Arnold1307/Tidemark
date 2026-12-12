@@ -1,28 +1,30 @@
-# Pegel – Wirkung messen (DORA, SDLC-Kennzahlen, KI-Wirkung)
+# Tidemark – Wirkung messen (DORA, SDLC-Kennzahlen, KI-Wirkung)
+
+> **Name:** Flutmarke am Pegel: zeigt, wie hoch die Wirkung wirklich steht. (Arbeitstitel bis 12.12.2026: Pegel)
 
 > Status: **Entwurf** (Specs zur Freigabe, kein Code) · Phase 12 der SDLC-Kette · Angelegt 12.12.2026 · Herkunft: WS-07, WS-22 A-7 · Entscheidung: `sdlc-plattform/adr/ADR-005-phasenprojekte.md`
 
 ## In einfachen Worten
 
-Pegel beantwortet die Frage, ob sich die ganze Kette lohnt. Werden Änderungen schneller und sicherer ausgeliefert? Kommen weniger Fehler in Produktion an? Was kostet die KI je umgesetzter Spec, und wie viele ihrer Review-Befunde werden angenommen? Pegel berechnet einen festen Satz Kennzahlen aus den Ereignissen, die ohnehin entstehen. Grundlage sind die fünf DORA-Kennzahlen und die SDLC-Kennzahlen aus WS-07. Gemessen wird nur auf Teamebene, nie für einzelne Personen.
+Tidemark beantwortet die Frage, ob sich die ganze Kette lohnt. Werden Änderungen schneller und sicherer ausgeliefert? Kommen weniger Fehler in Produktion an? Was kostet die KI je umgesetzter Spec, und wie viele ihrer Review-Befunde werden angenommen? Tidemark berechnet einen festen Satz Kennzahlen aus den Ereignissen, die ohnehin entstehen. Grundlage sind die fünf DORA-Kennzahlen und die SDLC-Kennzahlen aus WS-07. Gemessen wird nur auf Teamebene, nie für einzelne Personen.
 
-**Beispiel:** Im Monatsbericht für das Team „Shop“ steht: Durchlaufzeit Commit → Produktion im Median 1,8 Tage (Ausgangswert 6 Tage), Änderungsfehlerrate 9 %, Wiederherstellungszeit nach fehlgeschlagenem Deploy 38 Minuten, KI-Kosten je Spec 4,20 €, Annahmequote der Prüfstand-Befunde 71 %. Für `IDEA-42` (Storno) zeigt Pegel den erwarteten und den gemessenen Nutzen nebeneinander.
+**Beispiel:** Im Monatsbericht für das Team „Shop“ steht: Durchlaufzeit Commit → Produktion im Median 1,8 Tage (Ausgangswert 6 Tage), Änderungsfehlerrate 9 %, Wiederherstellungszeit nach fehlgeschlagenem Deploy 38 Minuten, KI-Kosten je Spec 4,20 €, Annahmequote der Prüfstand-Befunde 71 %. Für `IDEA-42` (Storno) zeigt Tidemark den erwarteten und den gemessenen Nutzen nebeneinander.
 
-## Was Pegel macht und was nicht
+## Was Tidemark macht und was nicht
 
 | Macht | Macht nicht |
 |---|---|
 | DORA: Deployment-Häufigkeit, Durchlaufzeit, Änderungsfehlerrate, Wiederherstellungszeit, Nacharbeitsquote | Eigener Ereignisspeicher (liest company-mcp) |
 | SDLC-Kennzahlen K-1…K-9 aus WS-07 (Spec-Durchlauf, Review-Wartezeit, Befund-Annahme, KI-Kosten …) | Leistungsbewertung einzelner Personen |
-| Soll/Ist je Idee (erwarteter Nutzen aus Radar) | Betriebsüberwachung, SLOs (Leitstand) |
+| Soll/Ist je Idee (erwarteter Nutzen aus Lodestar) | Betriebsüberwachung, SLOs (Sentinel) |
 | Ausgangswerte, Verlauf, Konfidenzhinweise, Monatsbericht | Produktanalytik der Endnutzer (Klickpfade o. ä.) |
 | Kurzumfrage Entwicklererfahrung (freiwillig, anonym, ab Teamgröße 5) | |
 
 ## Stellung in der Kette
 
 ```
-company-mcp Ereignis-Feed ──► Pegel (Auswertung) ──► Grafana-Dashboard „Wirkung“, Monatsbericht
-Leitstand SLO-Bericht, Radar erwarteter Nutzen ──► Pegel
+company-mcp Ereignis-Feed ──► Tidemark (Auswertung) ──► Grafana-Dashboard „Wirkung“, Monatsbericht
+Sentinel SLO-Bericht, Lodestar erwarteter Nutzen ──► Tidemark
 ```
 
 ## Specs
@@ -36,8 +38,8 @@ Leitstand SLO-Bericht, Radar erwarteter Nutzen ──► Pegel
 
 ## Geplanter Stack
 
-Python 3.12 (Abruf und Berechnung), PostgreSQL 17 (eigene Auswertungstabellen, abgeleitet und jederzeit neu berechenbar), Grafana (Dashboard über Leitstand), Bericht als Markdown/PDF.
+Python 3.12 (Abruf und Berechnung), PostgreSQL 17 (eigene Auswertungstabellen, abgeleitet und jederzeit neu berechenbar), Grafana (Dashboard über Sentinel), Bericht als Markdown/PDF.
 
 ## Stand
 
-Nur Specs. company-mcp hat bereits `GET /api/v1/metrics/dora` (drei DORA-Kennzahlen); Pegel übernimmt die Definitionen und löst den Endpunkt nach einem Gleichstand ab. Pegel startet erst, wenn `release.deployed` und `incident.*` echt sind (siehe `sdlc-plattform/docs/sdlc-kette.md` Abschnitt 8). Vorher misst er Simulationen.
+Nur Specs. company-mcp hat bereits `GET /api/v1/metrics/dora` (drei DORA-Kennzahlen); Tidemark übernimmt die Definitionen und löst den Endpunkt nach einem Gleichstand ab. Tidemark startet erst, wenn `release.deployed` und `incident.*` echt sind (siehe `sdlc-plattform/docs/sdlc-kette.md` Abschnitt 8). Vorher misst er Simulationen.
