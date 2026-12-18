@@ -2,6 +2,10 @@
 
 ![Geplanter Mess- und Berichtsfluss](docs/overview.svg)
 
+> **Lokale Testkonten:** Nicht anwendbar. Dieses Repository enthaelt derzeit
+> Spezifikationen, keine laufende App oder Login-Seite; Messdaten werden erst
+> mit der geplanten Implementierung erzeugt.
+
 **Einstieg:** [Einführung](INTRODUCTION.md) · [Architekturbild](docs/overview.svg) · [Kennzahlen](specs/01-vision-und-abgrenzung.md) · [Umsetzungsplan](specs/04-architektur-und-plan.md)
 
 > **Name:** Flutmarke am Pegel: zeigt, wie hoch die Wirkung wirklich steht. (Arbeitstitel bis 12.12.2026: Pegel)
