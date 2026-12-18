@@ -1,5 +1,9 @@
 # Tidemark – Wirkung messen (DORA, SDLC-Kennzahlen, KI-Wirkung)
 
+![Geplanter Mess- und Berichtsfluss](docs/overview.svg)
+
+**Einstieg:** [Einführung](INTRODUCTION.md) · [Architekturbild](docs/overview.svg) · [Kennzahlen](specs/01-vision-und-abgrenzung.md) · [Umsetzungsplan](specs/04-architektur-und-plan.md)
+
 > **Name:** Flutmarke am Pegel: zeigt, wie hoch die Wirkung wirklich steht. (Arbeitstitel bis 12.12.2026: Pegel)
 
 > Status: **Entwurf** (Specs zur Freigabe, kein Code) · Phase 12 der SDLC-Kette · Angelegt 12.12.2026 · Herkunft: WS-07, WS-22 A-7 · Entscheidung: `sdlc-plattform/adr/ADR-005-phasenprojekte.md`
