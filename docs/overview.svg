@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+  <title id="title">Tidemark: geplanter Messfluss</title>
+  <desc id="desc">Ereignis-Feed und Git-Zeiten werden eingelesen, Simulationen getrennt und Kennzahlen abgeleitet. Berichte ergänzen SLO- und erwartete Nutzendaten.</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#50d4bf"/></marker></defs>
+  <rect width="1200" height="500" rx="24" fill="#101d2e"/>
+  <text x="50" y="58" fill="#f3f8fc" font-family="sans-serif" font-size="30" font-weight="700">TIDEMARK  /  Wirkung verstehen</text>
+  <text x="50" y="89" fill="#a9bdcd" font-family="sans-serif" font-size="17">ZIELBILD · Entwurf, keine Auswertung implementiert</text>
+  <g fill="#1c3045" stroke="#3b6075" stroke-width="2">
+    <rect x="50" y="145" width="245" height="110" rx="14"/><rect x="365" y="145" width="245" height="110" rx="14"/><rect x="680" y="145" width="215" height="110" rx="14"/><rect x="965" y="145" width="185" height="110" rx="14"/>
+    <rect x="680" y="315" width="215" height="95" rx="14"/>
+  </g>
+  <g font-family="sans-serif" fill="#f3f8fc" font-size="19" font-weight="700">
+    <text x="70" y="182">Ereignisse + Git</text><text x="385" y="182">Einlesen + trennen</text><text x="700" y="182">Kennzahlen</text><text x="985" y="182">Ausgaben</text><text x="700" y="350">Weitere Quellen</text>
+  </g>
+  <g font-family="sans-serif" fill="#b9cddd" font-size="15">
+    <text x="70" y="212">company-mcp · Zeiten</text><text x="385" y="212">Simulation ≠ Produktion</text><text x="700" y="212">DORA · SDLC · KI</text><text x="985" y="212">Dashboard · Bericht</text><text x="700" y="380">SLO · erwarteter Nutzen</text>
+  </g>
+  <g fill="none" stroke="#50d4bf" stroke-width="3" marker-end="url(#arrow)"><path d="M295 200H365"/><path d="M610 200H680"/><path d="M895 200H965"/><path d="M787 315V255"/></g>
+  <text x="50" y="458" fill="#8fa9bb" font-family="sans-serif" font-size="15">Abgeleitete Tabellen · kleine Gruppen schützen · Teamsicht erst nach dokumentierter Freigabe</text>
+</svg>

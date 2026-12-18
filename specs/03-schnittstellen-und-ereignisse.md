@@ -1,5 +1,9 @@
 # Tidemark 03: Datenquellen, Berechnungsregeln und Ausgaben
 
+## Dokumentation
+
+[README](../README.md) · [Einführung](../INTRODUCTION.md) · [Architekturbild](../docs/overview.svg)
+
 Status: Entwurf · 12.12.2026
 
 ## Eingänge

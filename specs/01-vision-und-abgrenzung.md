@@ -1,5 +1,9 @@
 # Tidemark 01: Vision, Kennzahlen und Abgrenzung
 
+## Dokumentation
+
+[README](../README.md) · [Einführung](../INTRODUCTION.md) · [Architekturbild](../docs/overview.svg)
+
 Status: Entwurf · 12.12.2026 · Löst WS-07 ab (K-1…K-9, A-1…A-6) und ergänzt DORA (WS-22 A-7)
 
 ## Problem
