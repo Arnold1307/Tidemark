@@ -28,3 +28,9 @@ die bereits realisierte Tidemark-Auswertung.
 [Anforderungen](specs/02-anforderungen.md) ·
 [Schnittstellen](specs/03-schnittstellen-und-ereignisse.md) ·
 [Plan](specs/04-architektur-und-plan.md)
+
+## Lokale Testdaten
+
+Dieses Spezifikations-Repository enthält keine laufende Anwendung, Nutzerkonten
+oder erzeugte Metrik-Datensätze. Geplante Kennzahlen sind keine lokalen
+Messwerte; siehe [docs/local-demo.md](docs/local-demo.md).
