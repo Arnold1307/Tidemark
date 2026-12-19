@@ -34,3 +34,9 @@ die bereits realisierte Tidemark-Auswertung.
 Dieses Spezifikations-Repository enthält keine laufende Anwendung, Nutzerkonten
 oder erzeugte Metrik-Datensätze. Geplante Kennzahlen sind keine lokalen
 Messwerte; siehe [docs/local-demo.md](docs/local-demo.md).
+
+## Engineering-Leitfaden und Agenten
+
+- [Engineering- und Spezifikationsleitfaden](docs/engineering-guide.md)
+- [Agent-Anweisungen](AGENTS.md)
+- [Skills](.agents/skills/) und [Agents](.agents/agents/)
