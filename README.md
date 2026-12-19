@@ -52,3 +52,9 @@ Python 3.12 (Abruf und Berechnung), PostgreSQL 17 (eigene Auswertungstabellen, a
 ## Stand
 
 Nur Specs. company-mcp hat bereits `GET /api/v1/metrics/dora` (drei DORA-Kennzahlen); Tidemark übernimmt die Definitionen und löst den Endpunkt nach einem Gleichstand ab. Tidemark startet erst, wenn `release.deployed` und `incident.*` echt sind (siehe `sdlc-plattform/docs/sdlc-kette.md` Abschnitt 8). Vorher misst er Simulationen.
+
+## Engineering-Leitfaden und Agenten
+
+- [Engineering- und Spezifikationsleitfaden](docs/engineering-guide.md)
+- [Agent-Anweisungen](AGENTS.md)
+- [Skills](.agents/skills/) und [Agents](.agents/agents/)
