@@ -6,6 +6,12 @@ Drei Deployments ergeben keine Fehlerrate von „33 %“, sondern einen sehr bre
 
 Status: **erste Version (0.1.0)**, Kommandozeile und GitHub Action, noch ohne Einsatz in einem fremden Team · Phase 12 der SDLC-Kette · MIT
 
+## So sieht es aus
+
+![Tidemark-Lieferbericht mit Durchsatz, Stabilität und KI-Kennzahlen](docs/screenshots/bericht.png)
+
+**Was du siehst:** Den HTML-Bericht der Demo. Jede Kennzahl nennt die Zahl der Fälle und, wo möglich, den 95-%-Bereich. Fehlende Daten bleiben ein Strich. Alle Daten sind erfunden.
+
 ## In zwei Minuten ausprobieren
 
 Braucht Python 3.12 oder neuer. Kein Server, kein Konto.
@@ -50,6 +56,13 @@ steps:
 - Kein Dashboard und keine Datenbank. Jeder Bericht wird neu aus den Ereignissen berechnet.
 - Der Modus `git` setzt Tag gleich Deploy. Über Fehler sagt er nichts und schreibt das auch.
 - Ein Zusammenhang zwischen zwei Kennzahlen belegt keine Ursache.
+
+## Mitwirken und Sicherheit
+
+- **`main` ist geschützt.** Nur der Inhaber `Arnold1307` kann dort pushen oder Pull Requests mergen. Force-Push und Löschen von `main` sind für alle gesperrt.
+- **Änderungen von anderen** laufen über einen eigenen Branch oder Fork und einen Pull Request. Zuständig für das Review ist laut [CODEOWNERS](.github/CODEOWNERS) der Inhaber.
+- **Keine Geheimnisse ins Repo.** `.env`-Dateien und private Schlüssel sind per `.gitignore` ausgeschlossen; Secret Scanning mit Push Protection ist eingeschaltet.
+- **Sicherheitslücken** bitte vertraulich melden: [SECURITY.md](SECURITY.md).
 
 ## Mehr
 
