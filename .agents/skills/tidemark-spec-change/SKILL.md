@@ -13,5 +13,5 @@ Read [the engineering guide](../../../docs/engineering-guide.md) and the four do
 2. Preserve requirement IDs and update data contracts and architecture when collection or interpretation changes.
 3. State provenance, time window, aggregation, and limitations using only approved facts; mark gaps as open.
 4. Do not create real company performance data or imply causation/AI impact without evidence.
-5. Check Markdown links and run `git diff --check`. This repository has no executable analytics service.
+5. Compare each claim with `src/` and the README section "Grenzen": the specs describe more than the code does. Run `pytest`, `python demo/run_demo.py` and `git diff --check`, and check Markdown links.
 
