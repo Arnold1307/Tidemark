@@ -1,60 +1,60 @@
-# Tidemark – Wirkung messen (DORA, SDLC-Kennzahlen, KI-Wirkung)
+# Tidemark – Wirkung messen
 
-![Geplanter Mess- und Berichtsfluss](docs/overview.svg)
+> **DORA- und KI-Kennzahlen, die Unsicherheit zeigen und Personen schon beim Einlesen wegwerfen.**
 
-> **Lokale Testkonten:** Nicht anwendbar. Dieses Repository enthaelt derzeit
-> Spezifikationen, keine laufende App oder Login-Seite; Messdaten werden erst
-> mit der geplanten Implementierung erzeugt.
-> [Lokaler Testdaten- und Funktionsumfang](docs/local-demo.md).
+Drei Deployments ergeben keine Fehlerrate von „33 %“, sondern einen sehr breiten Bereich. Tidemark sagt das dazu. Fehlende Daten bleiben ein Strich und werden nie zu einer Null. Durchsatz steht immer neben Stabilität.
 
-**Einstieg:** [Einführung](INTRODUCTION.md) · [Architekturbild](docs/overview.svg) · [Kennzahlen](specs/01-vision-und-abgrenzung.md) · [Umsetzungsplan](specs/04-architektur-und-plan.md)
+Status: **erste Version (0.1.0)**, Kommandozeile und GitHub Action, noch ohne Einsatz in einem fremden Team · Phase 12 der SDLC-Kette · MIT
 
-> **Name:** Flutmarke am Pegel: zeigt, wie hoch die Wirkung wirklich steht. (Arbeitstitel bis 12.12.2026: Pegel)
+## In zwei Minuten ausprobieren
 
-> Status: **Entwurf** (Specs zur Freigabe, kein Code) · Phase 12 der SDLC-Kette · Angelegt 12.12.2026 · Herkunft: WS-07, WS-22 A-7 · Entscheidung: `sdlc-plattform/adr/ADR-005-phasenprojekte.md`
+Braucht Python 3.12 oder neuer. Kein Server, kein Konto.
 
-## In einfachen Worten
-
-Tidemark beantwortet die Frage, ob sich die ganze Kette lohnt. Werden Änderungen schneller und sicherer ausgeliefert? Kommen weniger Fehler in Produktion an? Was kostet die KI je umgesetzter Spec, und wie viele ihrer Review-Befunde werden angenommen? Tidemark berechnet einen festen Satz Kennzahlen aus den Ereignissen, die ohnehin entstehen. Grundlage sind die fünf DORA-Kennzahlen und die SDLC-Kennzahlen aus WS-07. Gemessen wird nur auf Teamebene, nie für einzelne Personen.
-
-**Beispiel:** Im Monatsbericht für das Team „Shop“ steht: Durchlaufzeit Commit → Produktion im Median 1,8 Tage (Ausgangswert 6 Tage), Änderungsfehlerrate 9 %, Wiederherstellungszeit nach fehlgeschlagenem Deploy 38 Minuten, KI-Kosten je Spec 4,20 €, Annahmequote der Prüfstand-Befunde 71 %. Für `IDEA-42` (Storno) zeigt Tidemark den erwarteten und den gemessenen Nutzen nebeneinander.
-
-## Was Tidemark macht und was nicht
-
-| Macht | Macht nicht |
-|---|---|
-| DORA: Deployment-Häufigkeit, Durchlaufzeit, Änderungsfehlerrate, Wiederherstellungszeit, Nacharbeitsquote | Eigener Ereignisspeicher (liest company-mcp) |
-| SDLC-Kennzahlen K-1…K-9 aus WS-07 (Spec-Durchlauf, Review-Wartezeit, Befund-Annahme, KI-Kosten …) | Leistungsbewertung einzelner Personen |
-| Soll/Ist je Idee (erwarteter Nutzen aus Lodestar) | Betriebsüberwachung, SLOs (Sentinel) |
-| Ausgangswerte, Verlauf, Konfidenzhinweise, Monatsbericht | Produktanalytik der Endnutzer (Klickpfade o. ä.) |
-| Kurzumfrage Entwicklererfahrung (freiwillig, anonym, ab Teamgröße 5) | |
-
-## Stellung in der Kette
-
-```
-company-mcp Ereignis-Feed ──► Tidemark (Auswertung) ──► Grafana-Dashboard „Wirkung“, Monatsbericht
-Sentinel SLO-Bericht, Lodestar erwarteter Nutzen ──► Tidemark
+```bash
+git clone https://github.com/Arnold1307/Tidemark.git && cd Tidemark
+pip install -e ".[test]"
+python demo/run_demo.py     # erfundene Daten, Ergebnis in out/demo
 ```
 
-## Specs
+Im eigenen Repo:
 
-| Datei | Inhalt |
+```bash
+tidemark git . --from 2026-10-01 --to 2026-12-31
+```
+
+## Befehle
+
+| Befehl | Zweck |
 |---|---|
-| [specs/01-vision-und-abgrenzung.md](specs/01-vision-und-abgrenzung.md) | Problem, Ziel, Kennzahlen, Abgrenzung, Recherche |
-| [specs/02-anforderungen.md](specs/02-anforderungen.md) | Anforderungen und Akzeptanzkriterien |
-| [specs/03-schnittstellen-und-ereignisse.md](specs/03-schnittstellen-und-ereignisse.md) | Datenquellen, Berechnungsregeln, Ausgaben |
-| [specs/04-architektur-und-plan.md](specs/04-architektur-und-plan.md) | Aufbau, Werkzeuge, Meilensteine, Risiken |
+| `tidemark report <events…> --from … --to …` | Bericht aus Ereignissen als Markdown, HTML und JSON |
+| `tidemark report … --compare metrics.json` | mit einem früheren Zeitraum vergleichen |
+| `tidemark report … --service … --repo dienst=pfad` | ein Dienst, mit Durchlaufzeit aus Git |
+| `tidemark git <repo> --from … --to …` | erster Überblick nur aus Versions-Tags |
 
-## Geplanter Stack
+Exit-Codes: `0` in Ordnung, `1` Befund, `2` Fehler im Aufruf oder in einer Datei.
 
-Python 3.12 (Abruf und Berechnung), PostgreSQL 17 (eigene Auswertungstabellen, abgeleitet und jederzeit neu berechenbar), Grafana (Dashboard über Sentinel), Bericht als Markdown/PDF.
+## In GitHub Actions
 
-## Stand
+```yaml
+permissions: { contents: read }
+steps:
+  - uses: actions/checkout@v7
+  - uses: Arnold1307/Tidemark@main     # für den Betrieb auf einen Commit festlegen
+    with:
+      args: report events.jsonl --from 2026-12-01 --to 2026-12-31
+```
 
-Nur Specs. company-mcp hat bereits `GET /api/v1/metrics/dora` (drei DORA-Kennzahlen); Tidemark übernimmt die Definitionen und löst den Endpunkt nach einem Gleichstand ab. Tidemark startet erst, wenn `release.deployed` und `incident.*` echt sind (siehe `sdlc-plattform/docs/sdlc-kette.md` Abschnitt 8). Vorher misst er Simulationen.
+## Grenzen
 
-## Engineering-Leitfaden und Agenten
+- Umgesetzt sind D-1 bis D-5, K-1, K-3, K-5 und K-7. Die übrigen Kennzahlen aus den Specs fehlen.
+- Kein Dashboard und keine Datenbank. Jeder Bericht wird neu aus den Ereignissen berechnet.
+- Der Modus `git` setzt Tag gleich Deploy. Über Fehler sagt er nichts und schreibt das auch.
+- Ein Zusammenhang zwischen zwei Kennzahlen belegt keine Ursache.
 
-- [Engineering- und Spezifikationsleitfaden](docs/engineering-guide.md)
-- [Agent-Anweisungen](AGENTS.md)
-- [Skills](.agents/skills/) und [Agents](.agents/agents/)
+## Mehr
+
+- [Einführung](INTRODUCTION.md) und [Demo im Detail](docs/local-demo.md)
+- [Engineering-Leitfaden](docs/engineering-guide.md) und [Agent-Anweisungen](AGENTS.md)
+- [Zielbild als Grafik](docs/overview.svg). Es zeigt mehr, als heute umgesetzt ist.
+- Specs: [01](specs/01-vision-und-abgrenzung.md), [02](specs/02-anforderungen.md), [03](specs/03-schnittstellen-und-ereignisse.md), [04](specs/04-architektur-und-plan.md). Sie beschreiben das Ziel; bei Abweichungen gilt der Code und der Abschnitt „Grenzen“.
+- Alle Werkzeuge zusammen: `python chain-demo/run.py` in [sdlc-plattform](https://github.com/Arnold1307/sdlc-plattform)

@@ -1,42 +1,21 @@
 # Einstieg in Tidemark
 
-Tidemark soll Wirkung auf Basis von Ereignissen und Git-Zeiten messen: DORA-,
-SDLC- und KI-Kennzahlen werden für Dienste, Teams oder Portfolio aggregiert.
-Es ist weder Ereignisspeicher noch Werkzeug zur Personenbewertung.
+DORA- und KI-Kennzahlen, die Unsicherheit zeigen und Personen schon beim Einlesen wegwerfen.
 
-![Geplanter Tidemark-Fluss](docs/overview.svg)
+1. Die Demo starten: `python demo/run_demo.py`. Sie zeigt den guten und den schlechten Fall.
+2. Das Werkzeug auf ein eigenes Repo loslassen: `tidemark git . --from 2026-10-01 --to 2026-12-31`.
+3. Bei Interesse in die CI nehmen, siehe [README](README.md#in-github-actions).
 
-## Stand und erster Schritt
+Was Tidemark nicht kann, steht im [README unter Grenzen](README.md#grenzen).
 
-Dieses Repository enthält **Entwürfe, keinen Tidemark-Code**. CLI, Datenbank,
-Dashboard und Bericht sind geplant und hier noch nicht ausführbar. Echte
-Release- und Incident-Daten sind Voraussetzung für belastbare Aussagen;
-Simulationen dürfen Produktionszahlen nicht verfälschen.
+## Aufbau
 
-1. [Vision und Kennzahlen](specs/01-vision-und-abgrenzung.md) für Ziele und Grenzen lesen.
-2. [Anforderungen](specs/02-anforderungen.md) zu Mindestgröße, Simulationen und Mitbestimmung beachten.
-3. [Berechnungsregeln](specs/03-schnittstellen-und-ereignisse.md) und [Meilensteine](specs/04-architektur-und-plan.md) lesen; Definitionen und Datenverfügbarkeit vor jeder Auswertung prüfen.
+Code in `src/tidemark/`, Tests in `tests/`:
 
-Teamsichten benötigen eine dokumentierte Freigabe; kleine Gruppen werden nicht
-ausgewertet. Ein bestehender DORA-Endpunkt in company-mcp ist Referenz, nicht
-die bereits realisierte Tidemark-Auswertung.
+- `cli.py`: Lieferleistung messen, ohne Menschen zu messen. Exit-Codes: 0 in Ordnung, 2 Fehler.
+- `metrics.py`: Kennzahlen nach specs/01. Fehlen Daten, steht None im Ergebnis, nie eine Null.
+- `report.py`: Bericht als Markdown, HTML und JSON. Durchsatz steht immer neben Stabilität.
+- `sources.py`: Ereignisse und Commit-Zeiten einlesen. Personen werden gar nicht erst übernommen.
 
-## Dokumentation
-
-[README](README.md) · [Architekturbild](docs/overview.svg) ·
-[Vision und Kennzahlen](specs/01-vision-und-abgrenzung.md) ·
-[Anforderungen](specs/02-anforderungen.md) ·
-[Schnittstellen](specs/03-schnittstellen-und-ereignisse.md) ·
-[Plan](specs/04-architektur-und-plan.md)
-
-## Lokale Testdaten
-
-Dieses Spezifikations-Repository enthält keine laufende Anwendung, Nutzerkonten
-oder erzeugte Metrik-Datensätze. Geplante Kennzahlen sind keine lokalen
-Messwerte; siehe [docs/local-demo.md](docs/local-demo.md).
-
-## Engineering-Leitfaden und Agenten
-
-- [Engineering- und Spezifikationsleitfaden](docs/engineering-guide.md)
-- [Agent-Anweisungen](AGENTS.md)
-- [Skills](.agents/skills/) und [Agents](.agents/agents/)
+Die [Specs](specs/) beschreiben das Zielbild und sind weiter gefasst als der Code. Regeln für Änderungen stehen im
+[Engineering-Leitfaden](docs/engineering-guide.md).
