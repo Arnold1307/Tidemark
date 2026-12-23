@@ -35,3 +35,8 @@ Die [Projektübersicht](overview.svg) hilft bei der Orientierung, ersetzt jedoch
 
 Die [Demo](local-demo.md) zeigt, was lokal läuft. Metrikdefinitionen müssen mit den erzeugenden SDLC-Komponenten abgestimmt werden; eine Kennzahl ist kein Beleg für Ursache oder Produktivitätswirkung.
 
+## Git-Historie und Pull Requests
+
+Für freigegebene Historienbereinigungen gilt die lokale
+[Checkliste](../.agents/skills/git-historienbereinigung/SKILL.md): Zugangsdaten zuerst
+sperren oder rotieren, Referenzen und Sicherungen prüfen und GitHub-PR-Refs gesondert behandeln.
