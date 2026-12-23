@@ -1,11 +1,14 @@
-# Tidemark: lokaler Testumfang
+# Tidemark: Demo und lokale Daten
 
-Weiterführende Projekt- und Änderungsregeln: [Engineering- und Spezifikationsleitfaden](engineering-guide.md).
+```bash
+pip install -e ".[test]"
+python demo/run_demo.py
+pytest
+```
 
-Tidemark ist ein Entwurf für Kennzahlen und Wirkungsanalyse. Das Repository
-enthält keine lauffähige Anwendung, Nutzerkonten oder erzeugten Metrik-
-Datensätze. Beispielkennzahlen in Specs sind keine Messwerte aus einem
-laufenden Dienst.
+Die Demo nutzt nur erfundene Daten (`example.org`) und schreibt nach `out/demo`. Der Ordner wird bei jedem Lauf neu
+angelegt und nicht eingecheckt. Weicht ein Schritt vom erwarteten Exit-Code ab, bricht sie ab; die CI führt sie deshalb mit aus.
 
-Eine Login-Oberfläche und ein authentifizierter Screenshot sind nicht
-anwendbar. Siehe [README](../README.md) und [INTRODUCTION](../INTRODUCTION.md).
+Es gibt keine Anwendung mit Login und daher keine Testkonten.
+
+Regeln für Änderungen: [Engineering-Leitfaden](engineering-guide.md) · [README](../README.md)

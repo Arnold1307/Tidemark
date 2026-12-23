@@ -2,7 +2,15 @@
 
 ## Zweck und aktueller Stand
 
-Tidemark beschreibt Wirkungsmessung, DORA-/SDLC-Kennzahlen und KI-Wirkung. Das Repository enthält Entwurfsdokumente, keine ausführbare Analytics-Anwendung. Kennzahlen und Dashboards in den Specs sind nicht als gemessene Unternehmensresultate oder produktive Datenquellen zu lesen.
+Tidemark ist ein Kommandozeilen-Werkzeug in Python (`src/tidemark/`) mit Tests und Demo. Die Specs beschreiben ein weiter gefasstes Zielbild. Was davon fehlt oder bewusst anders gelöst ist, steht im [README unter Grenzen](../README.md#grenzen).
+
+## Regeln für den Code
+
+- Python 3.12, so wenig Abhängigkeiten wie möglich. Fertige Werkzeuge aufrufen, nicht nachbauen.
+- Neues Verhalten zuerst als Test. `pytest` und `python demo/run_demo.py` müssen grün sein.
+- Fehlt ein Beleg, ist das Ergebnis „nicht belegt“, nie „in Ordnung“.
+- Fremde Eingaben nie durch eine Shell geben, Geheimnisse und Personendaten nie ausgeben.
+- Neue oder geänderte Ereignisse brauchen Schema und Fixture in `sdlc-contracts`.
 
 ## Verbindliche Dokumente
 
@@ -21,9 +29,9 @@ Die [Projektübersicht](overview.svg) hilft bei der Orientierung, ersetzt jedoch
 2. Für jede Kennzahl Bedeutung, Herkunft, Zeitbezug und Aggregation aus den vorhandenen Entscheidungen ableiten; Unbekanntes als offen markieren.
 3. Anforderungen, Events/Schnittstellen und Architektur zusammenführen, wenn sich Datenerfassung oder Interpretation ändert.
 4. Keine realen Unternehmenswerte, personenbezogenen Leistungsprofile, produktiven Dashboards oder KI-Wirkungsversprechen erfinden.
-5. Links prüfen und `git diff --check` ausführen; dieses Repo hat keine Analytics-Runtime zum Testen.
+5. Links prüfen, `pytest`, `python demo/run_demo.py` und `git diff --check` ausführen.
 
 ## Abgrenzung
 
-Der [lokale Testumfang](local-demo.md) beschreibt den tatsächlichen Inhalt. Metrikdefinitionen müssen mit den erzeugenden SDLC-Komponenten abgestimmt werden; eine Kennzahl ist kein Beleg für Ursache oder Produktivitätswirkung.
+Die [Demo](local-demo.md) zeigt, was lokal läuft. Metrikdefinitionen müssen mit den erzeugenden SDLC-Komponenten abgestimmt werden; eine Kennzahl ist kein Beleg für Ursache oder Produktivitätswirkung.
 
