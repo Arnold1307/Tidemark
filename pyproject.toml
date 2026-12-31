@@ -7,7 +7,7 @@ name = "sdlc-tidemark"
 version = "0.1.0"
 description = "DORA- und KI-Kennzahlen ohne Personenbezug"
 readme = "README.md"
-license = "MIT"
+license = "LicenseRef-Proprietary"
 requires-python = ">=3.12"
 dependencies = []
 
